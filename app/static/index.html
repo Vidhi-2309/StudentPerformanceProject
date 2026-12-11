@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentIQ · Performance Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><div><b>StudentIQ</b><small>PERFORMANCE INTELLIGENCE</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav active" href="#overview"><span>◫</span> Overview</a>
+    <a class="nav" href="#students"><span>▤</span> Student records</a>
+    <a class="nav" href="#assistant"><span>✳</span> AI assistant <i>NEW</i></a>
+    <div class="sidebar-bottom"><div class="mini-card"><div class="pulse"></div><div><b>Dataset connected</b><small>data.csv · Live analytics</small></div></div><div class="profile"><div class="avatar">A</div><div><b>Academic workspace</b><small>Administrator</small></div><span>•••</span></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">ACADEMIC ANALYTICS / DASHBOARD</div><h1>Student performance</h1><p class="subheading">Understand the numbers. Discover the patterns. Support every learner.</p></div><div class="top-actions"><span class="live"><span></span> LIVE DATA</span><button class="icon-btn" id="refreshBtn" title="Refresh data">↻</button></div></header>
+
+    <section class="filter-panel">
+      <div class="filter-title"><div><b>Explore your data</b><small>Filters update the entire dashboard</small></div><button id="resetBtn" class="text-btn">Reset filters ↺</button></div>
+      <div class="filters">
+        <label>GENDER<select id="gender"><option>All</option></select></label>
+        <label>RACE / ETHNICITY<select id="group"><option>All</option></select></label>
+        <label>LUNCH TYPE<select id="lunch"><option>All</option></select></label>
+        <label>TEST PREPARATION<select id="preparation"><option>All</option></select></label>
+        <label class="search-label">SEARCH RECORDS<input id="search" placeholder="Search student attributes…"></label>
+      </div>
+    </section>
+
+    <section class="section-heading"><div><span class="eyebrow">AT A GLANCE</span><h2>Performance overview</h2></div><span class="updated" id="updated">Updated just now</span></section>
+    <section class="kpi-grid">
+      <article class="kpi kpi-dark"><div class="kpi-top"><span>Students analyzed</span><span class="kpi-icon">♙</span></div><strong id="studentCount">—</strong><small>Records in current view</small><div class="kpi-decoration"></div></article>
+      <article class="kpi"><div class="kpi-top"><span>Overall average</span><span class="kpi-icon purple">◈</span></div><strong id="overallAverage">—</strong><small>Mean across all 3 subjects</small><div class="meter"><span id="overallMeter"></span></div></article>
+      <article class="kpi"><div class="kpi-top"><span>Top performing subject</span><span class="kpi-icon orange">↗</span></div><strong id="topSubject">—</strong><small>Highest average score</small><div class="tiny-note" id="topSubjectNote">Across current selection</div></article>
+      <article class="kpi"><div class="kpi-top"><span>Students excelling</span><span class="kpi-icon green">✦</span></div><strong id="excellentCount">—</strong><small>Average score of 80 or above</small><div class="tiny-note" id="excellentPercent">—</div></article>
+    </section>
+
+    <section class="charts-grid">
+      <article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">SUBJECT BREAKDOWN</span><h3>Average score by subject</h3></div><span class="tag">OUT OF 100</span></div><div class="chart-wrap"><canvas id="subjectChart"></canvas></div></article>
+      <article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">PERFORMANCE MIX</span><h3>Student distribution</h3></div><span class="tag">ALL LEVELS</span></div><div class="chart-wrap doughnut-wrap"><canvas id="performanceChart"></canvas></div><div class="legend" id="performanceLegend"></div></article>
+      <article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">GROUP COMPARISON</span><h3>Average by gender</h3></div></div><div class="chart-wrap"><canvas id="genderChart"></canvas></div></article>
+      <article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">PREPARATION IMPACT</span><h3>Test preparation comparison</h3></div></div><div class="chart-wrap"><canvas id="prepChart"></canvas></div></article>
+    </section>
+
+    <section class="panel records-panel" id="students"><div class="panel-head records-head"><div><span class="eyebrow">DATA EXPLORER</span><h3>Student records</h3><p>Browse the filtered dataset and compare subject scores.</p></div><button class="secondary-btn" id="downloadBtn">↓ Export CSV</button></div><div class="table-scroll"><table><thead><tr><th>#</th><th>GENDER</th><th>GROUP</th><th>TEST PREPARATION</th><th>MATH</th><th>READING</th><th>WRITING</th><th>AVERAGE</th><th>LEVEL</th></tr></thead><tbody id="studentRows"><tr><td colspan="9">Loading records…</td></tr></tbody></table></div><div class="table-foot" id="tableFoot"></div></section>
+
+    <section class="assistant-section" id="assistant"><div class="assistant-intro"><div class="ai-orb">✳</div><span class="eyebrow">YOUR DATA, IN CONVERSATION</span><h2>Meet your AI analyst.</h2><p>Ask questions in plain English. Get clear explanations grounded in your current filtered dataset.</p><div class="suggestions"><button class="suggestion">Which subject has the highest average?</button><button class="suggestion">Does test preparation relate to scores?</button><button class="suggestion">Summarize the current performance.</button></div></div><div class="chat-panel"><div class="chat-head"><div class="chat-avatar">✳</div><div><b>StudentIQ Assistant</b><small><span class="online-dot"></span> Connected to your dataset</small></div><span class="powered">AI ANALYST</span></div><div class="chat-messages" id="chatMessages"><div class="message assistant-message"><div class="bubble">Hello! I'm your StudentIQ analyst. Ask me about subject averages, performance patterns, or test preparation. I'll use the current dashboard filters.</div></div></div><form id="chatForm" class="chat-form"><input id="chatInput" autocomplete="off" placeholder="Ask something about student performance…" required><button type="submit" aria-label="Send message">↑</button></form><div class="chat-disclaimer">AI responses are analytical suggestions, not definitive explanations of student outcomes.</div></div></section>
+    <footer>StudentIQ <span>·</span> Built with FastAPI + Generative AI <span>·</span> Student data analytics</footer>
+  </main>
+</div>
+<script src="/static/js/script.js"></script>
+</body></html>
